@@ -16746,7 +16746,27 @@
     "ﾏｿﾞﾋｽﾞﾑ★\\tx[c_gray]☆☆": "马佐主义\\tx[c_gray]☆☆",
     "ﾏｿﾞﾋｽﾞﾑ★★\\tx[c_gray]☆": "马佐主义\\tx[c_gray]☆",
     "ﾒﾀﾙｺｰﾄ★\\tx[c_gray]☆☆": "现在，我们要做什么呢?\\tx[c_gray]☆☆",
-    "ﾒﾀﾙｺｰﾄ★★\\tx[c_gray]☆": "现在，我们要做什么呢?\\tx[c_gray]☆"
+    "ﾒﾀﾙｺｰﾄ★★\\tx[c_gray]☆": "现在，我们要做什么呢?\\tx[c_gray]☆",
+    "\\P[1]が正気に戻った時にはガスは霧散していた……": "等\\P[1]回过神来，雾气已经散尽了……",
+    "しかし、絶え間の無い絶頂の波の中、魔力は種子に奪い尽くされている": "可高潮一波接一波，魔力早就被那颗种子吸光了。",
+    "がッッ……あ゛ぁぁぁぁッ……！！♥♥♥♥♥": "呃……啊啊啊啊……！！♥♥♥♥♥",
+    "あ゛お゛ぉぉーーー……ッッ♥♥♥♥♥♥♥♥♥": "啊、呜哦哦——……！♥♥♥♥♥♥♥♥♥",
+    "あ゛っ……あぁ～～～～……んへぇ～～……♥♥": "啊……啊啊～～～～……唔嗯～～……♥♥",
+    "これダメっ！！きちゃう！きちゃうぅ゛ぅ゛ぅ゛ぅ゛！！！♥♥♥♥♥": "这下不行了！！要来了！真的要来了啊啊啊！！！♥♥♥♥♥",
+    "～～～～～ッ♥♥♥♥♥ ッ♥♥♥": "～～～～～！♥♥♥♥♥ 唔！♥♥♥",
+    "\\C[16]◆スタミナの消耗\\C[0]": "\\C[16]◆体力消耗\\C[0]",
+    "\\C[16]◆理性\\C[0]": "\\C[16]◆理智\\C[0]",
+    "\\I[30]『防壁』": "\\I[30]「屏障」",
+    "\\I[47]『催淫』": "\\I[47]「催情」",
+    "\\I[12]『理性低下』": "\\I[12]「理智降低」",
+    "\\ac 〈スクリプト素材〉": "\\ac 〈脚本素材〉",
+    "\\ac 〈その他・使用素材〉": "\\ac 〈其他使用素材〉",
+    "\\ac 各jsに権利記載": "\\ac 各脚本文件均附有版权说明",
+    "\\ac 　　　音素材:『RPGツクールMZ』付属素材": "\\ac 　　　音效素材：RPG Maker MZ 自带素材",
+    "\\ac 　　背景素材:『RPGツクールMZ』付属素材": "\\ac 　　背景素材：RPG Maker MZ 自带素材",
+    "\\ac イラスト素材:『RPGツクールMZ』付属素材": "\\ac 插画素材：RPG Maker MZ 自带素材",
+    "\\ac ドット絵素材:『RPGツクールMZ』付属素材": "\\ac 像素图素材：RPG Maker MZ 自带素材",
+    "\\ac （フリースクリプトを配布してくださっている全ての方に感謝を）": "\\ac （感谢所有分享免费脚本的创作者）"
 });
     const targetText = new Set(Object.values(table));
     const control = /((?:\\|\x1b)(?:[a-zA-Z_]+(?:\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\])?|[{}$.|!><^\\])|%[1-9]\d*|[\r\n\f]+)/g;
@@ -16768,10 +16788,23 @@
         const t = table[key];
         return s.includes("\x1b") ? t.replace(/\\/g, "\x1b") : t;
     }
+    function withOuterWhitespace(s) {
+        const inner = s.trim();
+        if (!inner || inner === s) return undefined;
+        const fixed = exact(inner);
+        const offset = s.indexOf(inner);
+        return fixed !== undefined
+            ? s.slice(0, offset) + fixed + s.slice(offset + inner.length)
+            : undefined;
+    }
+    const statNames = new Map([["理性", "理智"], ["会心率", "暴击率"], ["回避", "闪避"]]);
+    const statSuffix = /^(\s*)(理性|会心率|回避)(?=[+\-＋－][0-9０-９]+(?:\.[0-9０-９]+)?[%％]?\s*$|[★☆]+\s*$)/;
     function fragment(s) {
         if (!s || targetText.has(s)) return s;
-        const fixed = exact(s);
+        const fixed = exact(s) ?? withOuterWhitespace(s);
         if (fixed !== undefined) return fixed;
+        const stat = s.replace(statSuffix, (match, indent, name) => indent + statNames.get(name));
+        if (stat !== s) return stat;
         if (!kana.test(s)) return s;
         // Assembled labels can contain a number, an actor name or an equipment suffix.
         let out = "";
@@ -16788,7 +16821,7 @@
         return out;
     }
     function line(s) {
-        const fixed = exact(s);
+        const fixed = exact(s) ?? withOuterWhitespace(s);
         if (fixed !== undefined) return fixed;
         return s.split(control).map((part, i) => i % 2 ? part : fragment(part)).join("");
     }
