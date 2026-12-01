@@ -2,7 +2,7 @@
 
 本汉化补丁由 **Codex** 创作，适用于 Windows 版《淫呪の迷宮 ～ミラと遊蕩の主～》。这是非官方简体中文文本补丁。
 
-**[下载汉化补丁（ZIP）](https://github.com/tanghaocheng2006/mira-meikyu-zh-cn/archive/refs/heads/main.zip)**
+**[下载汉化补丁（ZIP）](https://github.com/waRmat1on/mira-meikyu-zh-cn/archive/refs/heads/main.zip)**
 
 ## 安装
 
